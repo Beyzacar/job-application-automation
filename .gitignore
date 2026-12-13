@@ -1,0 +1,17 @@
+# Personal CVs, cover letters, and application logs
+*.docx
+*.pdf
+applications_log.md
+daily_report.md
+JobApplications/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets / local config
+.env
+sidecar.json
+config.json

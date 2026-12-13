@@ -1,0 +1,28 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=Europe/Istanbul 0 9 * * *",
+    "--reuse-conversation",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Run the daily job search, CV tailoring, cover letter drafting, and LinkedIn application workflow. Base CV: <BASE_CV_PATH>. Output folder: <OUTPUT_DIR>. Steps: 1) Read <OUTPUT_DIR>/applications_log.md to avoid duplicate applications. 2) Read the base CV to keep all facts truthful. 3) Use the browser subagent to search LinkedIn Jobs for recent postings matching SAP TM, SAP EWM, Business Analyst, or AI/Generative AI roles (Remote & Hybrid). 4) Select up to 5 high-fit new roles. 5) For each role, create <OUTPUT_DIR>/<YYYY-MM-DD>/<Company_Role>/ and generate a tailored .docx CV and Cover_Letter.md. 6) For LinkedIn Easy Apply roles, upload the tailored CV and pause if login, 2FA, CAPTCHA, or custom screening questions require user input. 7) Update applications_log.md and write <OUTPUT_DIR>/<YYYY-MM-DD>/daily_report.md."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Job Application Assistant",
+  "description": "Every day at 9:00 AM (Europe/Istanbul), searches for SAP TM, SAP EWM, Business Analyst, and AI roles, tailors CV and cover letter, attempts LinkedIn Easy Apply, and writes a daily report.",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///<CV_DIR>",
+      "file:///<OUTPUT_DIR>"
+    ],
+    "access_grants": [
+      "read_file(<CV_DIR>)",
+      "read_file(<OUTPUT_DIR>)",
+      "write_file(<OUTPUT_DIR>)",
+      "command(python)",
+      "read_url(linkedin.com)",
+      "execute_url(linkedin.com)"
+    ]
+  }
+}
